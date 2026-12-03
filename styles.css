@@ -28,7 +28,7 @@ h2 { margin: .4rem 0; font-size: clamp(1.7rem, 4vw, 2.4rem); }
 
 .search-panel {
   display: grid;
-  grid-template-columns: 1fr 180px;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
   gap: 1rem;
   align-items: end;
   padding: 1rem;
@@ -48,6 +48,10 @@ input, select {
   font: inherit;
 }
 
+.glossary-panel { margin-top: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 16px; background: rgba(17, 24, 36, .6); }
+.glossary-panel label { display: block; margin-bottom: .5rem; color: var(--muted); font-size: .82rem; }
+.glossary-panel .result-count { margin: .5rem 0 0; min-height: 1.2em; }
+
 .result-count { color: var(--muted); }
 .chip-grid, .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
 .chip-card, .info-card {
@@ -57,6 +61,10 @@ input, select {
   padding: 1.15rem;
 }
 .chip-card h2 { margin: 0 0 .8rem; font-size: 1.12rem; }
+.chip-details { display: block; width: 100%; text-align: left; border: 0; background: none; color: inherit; font: inherit; padding: 0; cursor: pointer; }
+.chip-cta { display: inline-block; margin-top: .9rem; color: var(--accent-2); font-size: .84rem; font-weight: 700; }
+.chip-card:hover { border-color: var(--accent-2); }
+.chip-details:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 6px; border-radius: 8px; }
 .chip-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem; }
 .stat span { display: block; color: var(--muted); font-size: .76rem; }
 .stat strong { display: block; margin-top: .2rem; }
@@ -98,3 +106,29 @@ input, select {
   .search-panel { grid-template-columns: 1fr; }
   .chip-grid, .info-grid { grid-template-columns: 1fr; }
 }
+
+/* Chip detail dialog */
+.dialog-backdrop { position: fixed; inset: 0; z-index: 50; }
+.dialog-backdrop:not(:has(dialog[open])) { display: none; }
+.dialog-backdrop:has(dialog[open])::before { content: ""; position: absolute; inset: 0; background: rgba(4, 8, 15, .7); backdrop-filter: blur(2px); }
+dialog {
+  position: relative;
+  margin: 8vh auto;
+  max-width: 640px;
+  width: calc(100% - 2rem);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--text);
+  padding: 1.5rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+}
+.dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.dialog-close {
+  width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 10px;
+  background: #0b111b; color: var(--muted); font: inherit; cursor: pointer;
+}
+.dialog-close:hover { color: var(--text); border-color: var(--accent-2); }
+dialog h2 { margin: .6rem 0 1rem; }
+dialog #dialog-stats { margin-bottom: .5rem; }
+.dialog-note { color: var(--muted); font-size: .82rem; line-height: 1.55; margin: 1.25rem 0 0; }

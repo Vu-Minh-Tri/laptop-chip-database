@@ -28,6 +28,27 @@
             <option value="GPU">GPU</option>
           </select>
         </div>
+        <div>
+          <label for="maker-filter">Manufacturer</label>
+          <select id="maker-filter">
+            <option value="all">All makers</option>
+          </select>
+        </div>
+        <div>
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="name">Name (A–Z)</option>
+            <option value="name-desc">Name (Z–A)</option>
+            <option value="launch">Newest first</option>
+            <option value="maker">Manufacturer</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="glossary-panel" aria-label="Glossary search">
+        <label for="glossary-search">Search the glossary (suffixes, memory, brands, manufacturing)</label>
+        <input id="glossary-search" type="search" placeholder="Try HX, dual-channel, NPU, foundry…" autocomplete="off" />
+        <p id="glossary-count" class="result-count" aria-live="polite"></p>
       </section>
 
       <nav class="tabs" role="tablist" aria-label="Sections">
@@ -38,24 +59,24 @@
         <button id="tab-fabs" class="tab" role="tab" aria-selected="false" aria-controls="panel-fabs" data-tab="fabs">Manufacturing</button>
       </nav>
 
-      <section id="panel-chips" class="tab-panel active" role="tabpanel" aria-labelledby="tab-chips">
+      <section data-tab="chips" id="panel-chips" class="tab-panel active" role="tabpanel" aria-labelledby="tab-chips">
         <p id="result-count" class="result-count" aria-live="polite"></p>
         <div id="chip-list" class="chip-grid" aria-label="Chips"></div>
       </section>
 
-      <section id="panel-suffixes" class="tab-panel" role="tabpanel" aria-labelledby="tab-suffixes" hidden>
+      <section data-tab="suffixes" id="panel-suffixes" class="tab-panel" role="tabpanel" aria-labelledby="tab-suffixes" hidden>
         <h2 class="panel-title">Chip suffix glossary</h2>
         <p class="panel-intro">Suffix meanings can vary across generations. Treat these as common usage and verify the full model against manufacturer specifications.</p>
         <div id="suffix-list" class="info-grid"></div>
       </section>
 
-      <section id="panel-ram" class="tab-panel" role="tabpanel" aria-labelledby="tab-ram" hidden>
+      <section data-tab="ram" id="panel-ram" class="tab-panel" role="tabpanel" aria-labelledby="tab-ram" hidden>
         <h2 class="panel-title">Memory configurations</h2>
         <p class="panel-intro">Memory channels, soldered memory, and unified-memory designs affect bandwidth, upgrades, and integrated graphics performance.</p>
         <div id="ram-list" class="info-grid"></div>
       </section>
 
-      <section id="panel-brands" class="tab-panel" role="tabpanel" aria-labelledby="tab-brands" hidden>
+      <section data-tab="brands" id="panel-brands" class="tab-panel" role="tabpanel" aria-labelledby="tab-brands" hidden>
         <h2 class="panel-title">Chip brands and naming systems</h2>
         <p class="panel-intro">A concise guide to laptop CPU, GPU, and Arm platform brands. Check full model numbers and device specifications for exact capabilities.</p>
         <h3 class="panel-subtitle">CPU and SoC brands</h3>
@@ -66,7 +87,7 @@
         <div id="brand-arm-list" class="info-grid"></div>
       </section>
 
-      <section id="panel-fabs" class="tab-panel" role="tabpanel" aria-labelledby="tab-fabs" hidden>
+      <section data-tab="fabs" id="panel-fabs" class="tab-panel" role="tabpanel" aria-labelledby="tab-fabs" hidden>
         <h2 class="panel-title">Who designs and manufactures chips?</h2>
         <p class="panel-intro">The company whose name is on a chip is not always the company that fabricates it. Design, wafer fabrication, packaging, and laptop assembly can involve different companies.</p>
         <div id="fab-brand-list" class="info-grid"></div>
@@ -74,6 +95,22 @@
         <div id="fab-foundry-list" class="info-grid"></div>
       </section>
     </main>
+
+    <div id="chip-dialog" class="dialog-backdrop">
+      <dialog aria-labelledby="dialog-title">
+        <div class="dialog-head">
+          <span id="dialog-badge" class="badge"></span>
+          <button type="button" class="dialog-close" data-close aria-label="Close details">✕</button>
+        </div>
+        <h2 id="dialog-title"></h2>
+        <div id="dialog-stats" class="chip-meta"></div>
+        <h3 class="panel-subtitle">What the model name means</h3>
+        <div id="dialog-labels" class="info-grid"></div>
+        <p class="dialog-note">Specifications are typical ranges; actual power limits and performance depend on the laptop's design. Verify against manufacturer documentation.</p>
+      </dialog>
+    </div>
+
+    <script src="data.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
