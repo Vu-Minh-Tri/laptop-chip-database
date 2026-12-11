@@ -268,6 +268,8 @@ if (dialog) {
   dialog.querySelector("dialog").addEventListener("close", () => { if (lastFocused) lastFocused.focus(); });
 }
 
+// Restore URL state (shared links / reloads) before the first render so the
+// restored search, filters, and sort are reflected in the initial output.
+activateTab(readHash(), false);
 renderChips();
 renderGlossary();
-activateTab(readHash(), false);
