@@ -3,30 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Search laptop chips and understand processor and graphics model suffixes." />
-    <title>Laptop Chip Database</title>
+    <meta name="description" content="Tra cứu dictionary các linh kiện laptop và PC, cùng ý nghĩa hậu tố tên chip." />
+    <title>Dictionary Linh kiện Laptop &amp; PC</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="app-shell">
       <header>
         <p class="eyebrow">Open hardware data</p>
-        <h1>Laptop Chip Database</h1>
-        <p class="subtitle">Look up laptop processors, graphics chips, and what their model labels mean.</p>
+        <h1>Dictionary Linh kiện Laptop &amp; PC</h1>
+        <p class="subtitle">Tra cứu các linh kiện máy tính: CPU, GPU, RAM, mainboard, SSD, nguồn, tản nhiệt… và ý nghĩa hậu tố tên chip.</p>
       </header>
 
-      <section class="search-panel" aria-label="Chip search">
+      <section class="search-panel" aria-label="Linh kiện search">
         <div>
-          <label for="search">Search chips</label>
-          <input id="search" type="search" placeholder="Try AMD Ryzen 7 7840U" autocomplete="off" />
+          <label for="search">Tìm linh kiện</label>
+          <input id="search" type="search" placeholder="Thử tìm: RAM DDR5, RTX 5070, NVMe…" autocomplete="off" />
         </div>
         <div>
-          <label for="type-filter">Type</label>
-          <select id="type-filter">
-            <option value="all">All chips</option>
-            <option value="CPU">CPU</option>
-            <option value="GPU">GPU</option>
-          </select>
+          <label for="type-filter">Loại linh kiện</label>
+          <select id="type-filter"></select>
         </div>
       </section>
 
